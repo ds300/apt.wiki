@@ -1,5 +1,5 @@
 Welcome to the apt wiki!
 
-- [Lexicon Construction](./lexicon_construction)
+- [Lexicon Construction](./Lexicon-Construction)
 - Composition (todo)
 - Generating Vectors (todo)
