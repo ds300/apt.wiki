@@ -14,8 +14,6 @@ The command line utility for constructing lexicons needs at least two inputs:
 - the output lexicon directory
 - some data in a particular conll format
 
-### APT Conll format
-
 For the uninitiated, conll format is essentially tab-separated entity properties, linefeed separated entities, and blank line separated sentences.
 
 The lexicon construction tool requires entity lines of the form:
@@ -64,3 +62,17 @@ So an example file containing two sentences might look like this:
 27      seeds   20      conj
 28      .
 ```
+
+So, to be explicit, *the governor-id and relation type should be completely omitted when the entity does not participate in the graph structure of the sentence*.
+
+Once you have some data like that, you can simply run
+
+```
+java -jar path/to/apt.jar path/to/lexicon path/to/input/files*
+```
+
+if there is already a lexicon present at `path/to/lexicon` it will be *added to* rather than overwritten.
+
+## How it works, and therefore performance concerns
+
+
