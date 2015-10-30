@@ -68,10 +68,43 @@ So, to be explicit, *the governor-id and relation type should be completely omit
 Once you have some data like that, you can simply run
 
 ```
-java -jar path/to/apt.jar path/to/lexicon path/to/input/files*
+java -jar path/to/apt.jar construct path/to/lexicon path/to/input/files*
 ```
 
 if there is already a lexicon present at `path/to/lexicon` it will be *added to* rather than overwritten. Add a `-clean` command-line argument to **delete** the output directory if exists.
+
+
+## Frequency filtering (optional)
+It is possible to remove lementary APTs that appear in a given file. To build a file while blacklists all type with a frequency of less than `20` in the input CoNLL file run 
+
+```
+cut -f 2 testsents.corebasic.conll.fwdslash.txt | sort | uniq -c | awk '$1 < 20 {print $2}' > blacklist.txt
+# change threshold from 20 to whatever you think is appropriate
+```
+
+Then build the lexicon as usual.
+```
+java -jar path/to/apt.jar construct path/to/lexicon path/to/input/files* -blacklist blacklist.txt
+```
+
+For example, if your input file is
+```
+1	i	2	nsubj
+2	like	0	root	
+3	black	4	amod
+4	cats	2	dobj
+5	large	3	amod
+```
+and the blacklist is `cats`, the 3rd-order vectors built from the lexicon will be 
+
+```
+i	:i	1.0	_nsubj:like	1.0	_nsubj»dobj:cats	1.0	_nsubj»dobj»amod:black	1.0	
+like	:like	1.0	nsubj:i	1.0	dobj:cats	1.0	dobj»amod:black	1.0	dobj»amod»amod:large	1.0	
+black	:black	1.0	_amod:cats	1.0	_amod»_dobj:like	1.0	_amod»_dobj»nsubj:i	1.0	amod:large	1.0	
+large	:large	1.0	_amod:black	1.0	_amod»_amod:cats	1.0	_amod»_amod»_dobj:like	1.0	
+```
+
+Note there isn't a vector for `cats`, but features that include `cats` exist. 
 
 ## How it works, and therefore performance concerns
 
