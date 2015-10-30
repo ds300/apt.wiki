@@ -71,7 +71,7 @@ Once you have some data like that, you can simply run
 java -jar path/to/apt.jar path/to/lexicon path/to/input/files*
 ```
 
-if there is already a lexicon present at `path/to/lexicon` it will be *added to* rather than overwritten.
+if there is already a lexicon present at `path/to/lexicon` it will be *added to* rather than overwritten. Add a `-clean` command-line argument to **delete** the output directory if exists.
 
 ## How it works, and therefore performance concerns
 
