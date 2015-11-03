@@ -9,7 +9,7 @@ Convert APTs into a vector form so they can be:
 To convert run
 
 ```
-java -jar path/to/apt.jar path/to/lexicon output_file.gz <optional arguments>
+java -jar path/to/apt.jar vectors path/to/lexicon output_file.gz <optional arguments>
 ```
 
 Note if the name of the output file ends in `.gz` the output will be compressed. The format is:
